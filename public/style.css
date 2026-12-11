@@ -1,0 +1,30 @@
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial;
+    text-align: center;
+    background: #222;
+    color: white;
+}
+
+input {
+    margin: 20px;
+}
+
+.viewer {
+    width: 95%;
+    height: 75vh;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    border: 1px solid #555;
+}
+
+img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}

@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Node Image Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Node.js Image Viewer</h2>
+
+<input type="file" id="fileInput" accept="image/*">
+
+<div class="viewer">
+    <img id="preview" src="/images/sample.jpg"
+         alt="Image preview">
+</div>
+
+<script>
+const input = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+
+let currentURL = null;
+
+input.addEventListener('change', function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Please select an image');
+        return;
+    }
+
+    if (currentURL) {
+        URL.revokeObjectURL(currentURL);
+    }
+
+    currentURL = URL.createObjectURL(file);
+    preview.src = currentURL;
+});
+</script>
+
+</body>
+</html>
